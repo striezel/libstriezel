@@ -1,7 +1,7 @@
 /*
  -----------------------------------------------------------------------------
     This file is part of the striezel's common code library.
-    Copyright (C) 2016, 2021  Dirk Stolle
+    Copyright (C) 2016, 2021, 2026  Dirk Stolle
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -48,7 +48,9 @@ archive::~archive()
 {
   int ret = archive_read_free(m_archive);
   if (ret != ARCHIVE_OK)
+  {
     std::cerr << "libstriezel::tar::archive: Could not close/free archive!\n";
+  }
   m_archive = nullptr;
 }
 
@@ -59,14 +61,14 @@ void archive::applyFormats()
   {
     archive_read_free(m_archive);
     m_archive = nullptr;
-    throw std::runtime_error("libstriezel::tar::archive::applyFormats(): Format not supported!");
+    throw std::runtime_error("libstriezel::tar::archive::applyFormats(): Format tar not supported!");
   }
   r2 = archive_read_support_format_gnutar(m_archive);
   if (r2 != ARCHIVE_OK)
   {
     archive_read_free(m_archive);
     m_archive = nullptr;
-    throw std::runtime_error("libstriezel::tar::archive::applyFormats(): Format not supported!");
+    throw std::runtime_error("libstriezel::tar::archive::applyFormats(): Format gnutar not supported!");
   }
 }
 
@@ -79,7 +81,9 @@ bool archive::isTar(const std::string& fileName)
   std::ifstream stream;
   stream.open(fileName, std::ios_base::binary | std::ios_base::in);
   if (!stream.good() || !stream.is_open())
+  {
     return false;
+  }
 
   std::string sequence = "";
   try
