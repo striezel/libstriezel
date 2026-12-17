@@ -56,19 +56,12 @@ archive::~archive()
 
 void archive::applyFormats()
 {
-  int r2 = archive_read_support_format_tar(m_archive);
+  const int r2 = archive_read_support_format_tar(m_archive);
   if (r2 != ARCHIVE_OK)
   {
     archive_read_free(m_archive);
     m_archive = nullptr;
     throw std::runtime_error("libstriezel::tar::archive::applyFormats(): Format tar not supported!");
-  }
-  r2 = archive_read_support_format_gnutar(m_archive);
-  if (r2 != ARCHIVE_OK)
-  {
-    archive_read_free(m_archive);
-    m_archive = nullptr;
-    throw std::runtime_error("libstriezel::tar::archive::applyFormats(): Format gnutar not supported!");
   }
 }
 
